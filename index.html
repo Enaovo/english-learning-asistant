@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词途 · English Learning Assistant</title>
+<style>
+:root{--navy:#182b49;--blue:#4568d4;--sky:#eef3ff;--ink:#24324a;--muted:#78849a;--line:#e7ebf2;--bg:#f6f8fc;--green:#16866a;--orange:#e49a42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#182b49,#3556a5);color:white;padding:24px max(5vw,22px) 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px;margin:auto}.brand{font-weight:800;font-size:22px;letter-spacing:.5px}.brand span{color:#a9c1ff}.tag{font-size:12px;border:1px solid #ffffff55;padding:7px 11px;border-radius:30px;color:#e3eaff}
+.hero{max-width:1180px;margin:30px auto 0}.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 9px}.hero p{margin:0;color:#d5def4;font-size:14px}
+main{max-width:1180px;margin:22px auto;padding:0 18px 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:-2px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #20345a08}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:8px;color:var(--navy)}.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-top:18px}.nav{padding:12px;height:max-content}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#64718a;font-size:14px;cursor:pointer;margin:2px 0}.nav button.active,.nav button:hover{background:var(--sky);color:var(--blue);font-weight:700}.content{min-width:0}.panel{padding:22px;margin-bottom:15px}.panel h2{margin:0 0 5px;font-size:20px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.word{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);gap:12px}.word:last-child{border:0}.word b{font-size:17px;color:var(--navy)}.word small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:11px;color:var(--blue);background:var(--sky);border-radius:30px;padding:5px 9px}.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:#eef2fa;color:#4c5a74}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.quizbox{background:#f7f9ff;border:1px solid #e5ebff;border-radius:14px;padding:20px}.question{font-size:25px;font-weight:750;color:var(--navy);margin:10px 0 18px}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.options button{background:white;border:1px solid var(--line);border-radius:10px;padding:13px;text-align:left;cursor:pointer;color:var(--ink)}.options button:hover{border-color:var(--blue)}.options button.correct{border-color:var(--green);background:#effaf6}.options button.wrong{border-color:#d75d5d;background:#fff3f3}.feedback{font-size:14px;margin-top:13px;min-height:22px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#64718a}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white}.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task input{accent-color:var(--blue);width:17px;height:17px}.task.done span{text-decoration:line-through;color:#9aa3b3}.bar{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5577df,#73b6e8);border-radius:20px}.empty{padding:28px;text-align:center;color:var(--muted)}footer{text-align:center;color:#9aa3b3;font-size:12px;padding:10px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto}.panel{padding:17px}.options{grid-template-columns:1fr}.hero{margin-top:23px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">词途 <span>·</span> ENGLISH PATH</div><div class="tag">英语学习智能助手 · MVP 1.0</div></div>
+<div class="hero"><h1>让每一次记忆，都离掌握更近一步。</h1><p>词汇积累 · 即时检测 · 错题回顾 · 学习计划</p></div></header>
+<main>
+<section class="stats">
+<div class="stat"><small>累计学习词汇</small><strong id="learnedCount">0</strong></div>
+<div class="stat"><small>今日完成任务</small><strong id="doneCount">0</strong></div>
+<div class="stat"><small>累计答题次数</small><strong id="quizCount">0</strong></div>
+<div class="stat"><small>错题待复习</small><strong id="wrongCount">0</strong></div>
+</section>
+<div class="layout">
+<nav class="nav panel">
+<button class="active" data-page="home">⌂　学习总览</button><button data-page="vocab">▤　词汇学习</button><button data-page="quiz">✓　随堂测试</button><button data-page="mistakes">↻　错题本</button><button data-page="plan">▣　学习计划</button>
+</nav>
+<div class="content">
+<section id="home" class="page">
+<div class="panel"><h2>欢迎回来！</h2><p class="sub">把目标拆成每天可完成的小步骤。</p><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><b id="todayText">今日学习</b><p class="sub" style="margin:6px 0 0">建议：学习 5 个新词，再完成一次小测。</p></div><button class="btn" onclick="showPage('vocab')">开始学习</button></div><div class="bar"><i id="progressBar" style="width:0%"></i></div><small id="progressText" style="color:var(--muted)">今日任务完成 0%</small></div>
+<div class="panel"><h2>今日推荐词汇</h2><p class="sub">精选英语考试常见学术与校园词汇。</p><div id="homeWords"></div></div>
+</section>
+<section id="vocab" class="page" hidden><div class="panel"><h2>词汇学习</h2><p class="sub">查看释义并标记掌握状态，进度会保存在当前浏览器。</p><div class="field"><label>筛选词汇</label><input id="wordSearch" placeholder="输入英文或中文释义搜索…"></div><div id="wordList"></div></div></section>
+<section id="quiz" class="page" hidden><div class="panel"><h2>随堂测试</h2><p class="sub">选择正确的中文释义，答错的词会自动进入错题本。</p><div class="quizbox"><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px"><span id="quizProgress">准备开始</span><span>词汇理解</span></div><div class="question" id="quizWord">点击下方按钮开始测试</div><div class="options" id="quizOptions"></div><div class="feedback" id="quizFeedback"></div><div style="margin-top:15px"><button class="btn" id="nextQuiz" onclick="nextQuestion()">开始测试</button></div></div></div></section>
+<section id="mistakes" class="page" hidden><div class="panel"><h2>错题本</h2><p class="sub">集中复习答错的词汇；重新答对后可从错题本移除。</p><div id="mistakeList"></div></div></section>
+<section id="plan" class="page" hidden><div class="panel"><h2>学习计划</h2><p class="sub">添加今天要完成的小目标，勾选后自动记录。</p><div class="field"><label>学习任务</label><input id="taskInput" placeholder="例如：复习 Unit 3 的 20 个单词"></div><button class="btn" onclick="addTask()">添加任务</button><div id="taskList" style="margin-top:15px"></div></div></section>
+</div></div><footer>词途 English Path · 学习数据仅保存在本设备浏览器中 · MVP 演示版</footer>
+</main>
+<script>
+const words=[
+["academic","学术的；学业的","adj."],["acquire","获得；习得","v."],["approach","方法；接近","n./v."],["assess","评估；评价","v."],["beneficial","有益的","adj."],
+["challenge","挑战；质疑","n./v."],["contribute","贡献；促成","v."],["crucial","至关重要的","adj."],[" demonstrate","证明；展示","v."],["efficient","高效的","adj."],
+["environment","环境；外界","n."],["establish","建立；确立","v."],["evidence","证据；迹象","n."],["flexible","灵活的","adj."],["impact","影响；冲击","n./v."],
+["indicate","表明；指出","v."],["maintain","维持；维护","v."],["opportunity","机会；时机","n."],["potential","潜力；潜在的","n./adj."],["significant","重要的；显著的","adj."]
+].map(x=>({en:x[0].trim(),zh:x[1],pos:x[2]}));
+const today=new Date().toLocaleDateString('zh-CN');
+let state=JSON.parse(localStorage.getItem('cixtu_state')||'null')||{learned:[],wrong:[],tasks:[],quizCount:0,doneDates:{}};
+function save(){localStorage.setItem('cixtu_state',JSON.stringify(state));renderAll()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function wordRow(w,mode='normal'){let done=state.learned.includes(w.en);return `<div class="word"><div><b>${w.en}</b> <span class="pill">${w.pos}</span><small>${w.zh}</small></div><button class="btn ${done?'secondary':''}" onclick="toggleLearn('${w.en}')">${done?'已掌握':'标记掌握'}</button></div>`}
+function toggleLearn(en){state.learned=state.learned.includes(en)?state.learned.filter(x=>x!==en):[...state.learned,en];save()}
+function renderWords(){let q=(document.getElementById('wordSearch')?.value||'').toLowerCase();let list=words.filter(w=>(w.en+w.zh).toLowerCase().includes(q));document.getElementById('wordList').innerHTML=list.map(w=>wordRow(w)).join('')||'<div class="empty">没有找到相关词汇</div>';document.getElementById('homeWords').innerHTML=words.slice(0,5).map(w=>wordRow(w)).join('')}
+document.getElementById('wordSearch').addEventListener('input',renderWords);
+let current=null,answered=false;
+function nextQuestion(){answered=false;current=words[Math.floor(Math.random()*words.length)];let opts=[current,...words.filter(w=>w.en!==current.en).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);document.getElementById('quizWord').textContent=current.en;document.getElementById('quizProgress').textContent='第 '+(state.quizCount+1)+' 题';document.getElementById('quizFeedback').textContent='';document.getElementById('quizOptions').innerHTML=opts.map(w=>`<button onclick="answer('${w.en}',this)">${w.zh}</button>`).join('');document.getElementById('nextQuiz').textContent='下一题'}
+function answer(en,btn){if(answered)return;answered=true;state.quizCount++;let correct=en===current.en;btn.classList.add(correct?'correct':'wrong');if(!correct){if(!state.wrong.includes(current.en))state.wrong.push(current.en);document.getElementById('quizFeedback').textContent='再记一下：'+current.en+' = '+current.zh}else{state.wrong=state.wrong.filter(x=>x!==current.en);document.getElementById('quizFeedback').textContent='回答正确！继续保持。'}document.querySelectorAll('#quizOptions button').forEach(b=>{if(b.textContent===current.zh)b.classList.add('correct');b.disabled=true});save()}
+function renderMistakes(){let arr=words.filter(w=>state.wrong.includes(w.en));document.getElementById('mistakeList').innerHTML=arr.length?arr.map(w=>`<div class="word"><div><b>${w.en}</b><small>${w.zh}</small></div><button class="btn secondary" onclick="removeWrong('${w.en}')">已复习</button></div>`).join(''):'<div class="empty">暂时没有错题，继续保持！</div>'}
+function removeWrong(en){state.wrong=state.wrong.filter(x=>x!==en);save()}
+function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;state.tasks.push({id:Date.now(),text:v,done:false,date:today});document.getElementById('taskInput').value='';save()}
+function toggleTask(id){let t=state.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function renderTasks(){let arr=state.tasks.filter(t=>t.date===today);document.getElementById('taskList').innerHTML=arr.length?arr.map(t=>`<label class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span>${escapeHtml(t.text)}</span></label>`).join(''):'<div class="empty">还没有今日任务，添加一个小目标吧。</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){document.getElementById('learnedCount').textContent=state.learned.length;let done=state.tasks.filter(t=>t.date===today&&t.done).length;document.getElementById('doneCount').textContent=done;document.getElementById('quizCount').textContent=state.quizCount;document.getElementById('wrongCount').textContent=state.wrong.length;let total=state.tasks.filter(t=>t.date===today).length;let pct=total?Math.round(done/total*100):0;document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent='今日任务完成 '+pct+'%';document.getElementById('todayText').textContent=today+' · 今日学习';renderWords();renderMistakes();renderTasks()}
+renderAll();
+</script></body></html>
